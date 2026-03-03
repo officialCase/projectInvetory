@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Vendor {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  products Product[]
+
+  @@map("vendors")
+}
+
+model Product {
+  id             String   @id @default(uuid()) @db.Uuid
+  skuCode        String   @unique @map("sku_code")
+  name           String
+  type           String   // 'case' | 'design'
+  phoneModel     String?  @map("phone_model")
+  collectionName String?  @map("collection_name")
+  cost           Decimal  @default(0)
+  price          Decimal  @default(0)
+  vendorId       String?  @map("vendor_id") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  vendor    Vendor?     @relation(fields: [vendorId], references: [id])
+  inventory Inventory?
+  orderItems OrderItem[]
+  stockMovements StockMovement[]
+
+  @@map("products")
+}
+
+model Inventory {
+  id           String   @id @default(uuid()) @db.Uuid
+  productId    String   @unique @map("product_id") @db.Uuid
+  currentStock Int      @default(0) @map("current_stock")
+  updatedAt    DateTime @default(now()) @map("updated_at")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("inventory")
+}
+
+model StockMovement {
+  id          String   @id @default(uuid()) @db.Uuid
+  productId   String   @map("product_id") @db.Uuid
+  type        String   // 'IN' | 'OUT' | 'DAMAGE'
+  quantity    Int
+  notes       String   @default("")
+  referenceId String?  @map("reference_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  product Product @relation(fields: [productId], references: [id])
+
+  @@map("stock_movements")
+}
+
+model Order {
+  id            String   @id @default(uuid()) @db.Uuid
+  channel       String   // instagram | shopee | line | lazada | tiktok
+  orderDate     DateTime @map("order_date") @db.Date
+  totalRevenue  Decimal  @default(0) @map("total_revenue")
+  totalCost     Decimal  @default(0) @map("total_cost")
+  discount      Decimal  @default(0)
+  shippingCost  Decimal  @default(0) @map("shipping_cost")
+  commissionFee Decimal  @default(0) @map("commission_fee")
+  otherExpense  Decimal  @default(0) @map("other_expense")
+  netProfit     Decimal  @default(0) @map("net_profit")
+  createdBy     String?  @map("created_by") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  orderItems OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id           String   @id @default(uuid()) @db.Uuid
+  orderId      String   @map("order_id") @db.Uuid
+  productId    String   @map("product_id") @db.Uuid
+  quantity     Int
+  sellingPrice Decimal @map("selling_price")
+  costSnapshot Decimal @map("cost_snapshot")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@map("order_items")
+}
+
+model AuditFinancial {
+  id          String   @id @default(uuid()) @db.Uuid
+  date        DateTime @db.Date
+  details     String   @default("")
+  income      Decimal  @default(0)
+  expense     Decimal  @default(0)
+  total       Decimal  @default(0)
+  notes       String   @default("")
+  totalIncome Decimal  @default(0) @map("total_income")
+  totalExpense Decimal @default(0) @map("total_expense")
+  column1     String   @default("") @map("column1")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("audit_financial")
+}

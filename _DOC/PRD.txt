@@ -1,0 +1,232 @@
+# 📦 Product Requirements Document (PRD)  
+## WHM – Internal Inventory & Profit Management System
+
+---
+
+## 1. Elevator Pitch
+
+WHM คือระบบบริหารสต็อกและกำไรแบบ Web-based สำหรับธุรกิจเคสโทรศัพท์ที่สามารถเปลี่ยนลายได้ โดยออกแบบมาแทนการใช้ Excel เพื่อให้ทีมสามารถบันทึกออเดอร์จากหลายช่องทาง (Instagram, Shopee, Line, Lazada, Tiktok) ติดตามต้นทุน สต็อก และคำนวณกำไรแบบแยก SKU (ตัวเคส / ลาย) ได้อย่างแม่นยำ พร้อมสรุปรายเดือน และรองรับรายงานภาษีและการ Export Excel สำหรับใช้งานภายในบริษัท
+
+---
+
+## 2. Who is this app for
+
+- เจ้าของธุรกิจเคสโทรศัพท์
+- ทีมแอดมินที่จัดการออเดอร์
+- ทีมจัดซื้อ / ควบคุมสต็อก
+- ทีมบัญชีที่ต้องดูสรุปกำไรและรายงานภาษี
+
+ระบบนี้เป็น Internal Tool ใช้ภายในบริษัท ไม่ใช่ SaaS
+
+---
+
+## 3. Functional Requirements
+
+### 3.1 Product Management
+
+ระบบต้องสามารถ:
+
+- สร้างสินค้าแยกเป็น:
+  - ตัวเคส (Case SKU)
+  - ลาย (Design SKU)
+- แต่ละ SKU ต้องมี:
+  - SKU Code
+  - ชื่อสินค้า
+  - ประเภท (Case / Design)
+  - ต้นทุน (Cost)
+  - ราคาขาย (Price)
+  - จำนวนคงเหลือ
+  - Vendor
+
+---
+
+### 3.2 Inventory Management
+
+ระบบต้องสามารถ:
+
+- บันทึก Stock In จาก:
+  - Stock MM
+  - Serena (Vendor)
+  - Supplier
+  - Influencer
+  - Galory
+- ตัดสต็อกแยก Case และ Design
+- รองรับการบันทึกสินค้าชำรุด (Damage)
+- แสดง:
+  - Current Stock
+  - Stock Value (มูลค่าต้นทุนรวม)
+
+---
+
+### 3.3 Order Management
+
+#### ช่องทางขาย:
+- Instagram
+- Shopee
+- Line
+- Lazada
+- Tiktok
+
+ระบบต้องสามารถ:
+
+- บันทึกออเดอร์แบบ Manual
+- 1 ออเดอร์สามารถมีหลายสินค้าได้
+- หักสต็อกอัตโนมัติเมื่อบันทึกออเดอร์
+- บันทึกข้อมูลต่อไปนี้:
+  - ช่องทางขาย
+  - ราคาขายจริง
+  - ส่วนลด
+  - ค่าส่ง
+  - ค่าคอมมิชชั่นแพลตฟอร์ม
+  - วันที่ขาย
+
+---
+
+### 3.4 Profit Calculation
+
+ระบบต้องคำนวณได้:
+
+- กำไรต่อออเดอร์
+- กำไรต่อ SKU
+- กำไรต่อช่องทาง
+- กำไรต่อเดือน
+
+สูตรคำนวณพื้นฐาน:
+
+Net Profit = Revenue  
+– ต้นทุนสินค้า  
+– ค่าคอมมิชชั่นแพลตฟอร์ม  
+– ค่าส่ง  
+– ค่าใช้จ่ายอื่น
+
+---
+
+### 3.5 Monthly Summary Dashboard
+
+หน้า Monthly Summary ต้องแสดง:
+
+- Total Revenue
+- Net Profit
+- Total Orders
+- Best Seller SKU
+- Revenue by Channel
+- Profit by Channel
+- Stock Value
+- สินค้าใกล้หมด
+
+---
+
+### 3.6 Reporting
+
+ระบบต้องรองรับ:
+
+- Export Excel:
+  - รายงานออเดอร์
+  - รายงานกำไร
+  - รายงานสต็อก
+- Tax Report:
+  - สรุปรายได้ต่อเดือน
+  - กำไรสุทธิ
+  - ค่าใช้จ่ายรวม
+
+---
+
+### 3.7 Future Enhancements
+
+- เชื่อม API กับ Shopee / Lazada
+- Barcode Scanner
+- Low Stock Alert Notification
+- ระบบ Login และ Role (Owner / Admin)
+
+---
+
+## 4. User Stories
+
+### Owner
+
+- ฉันต้องการดูภาพรวมกำไรของเดือนนี้ เพื่อวัดผลธุรกิจ
+- ฉันต้องการดูว่าช่องทางไหนกำไรดีที่สุด
+- ฉันต้องการ Export รายงานเพื่อยื่นภาษี
+
+### Admin
+
+- ฉันต้องการบันทึกออเดอร์จาก IG / Shopee ได้ง่าย
+- ฉันต้องการให้ระบบตัดสต็อกอัตโนมัติ
+- ฉันต้องการรู้ว่าสินค้าไหนใกล้หมด
+
+### Purchasing
+
+- ฉันต้องการดูจำนวนสต็อกคงเหลือก่อนสั่งซื้อ
+- ฉันต้องการบันทึก Stock In จากแต่ละ Vendor
+
+---
+
+## 5. User Interface
+
+### 5.1 Layout
+
+Web-based Dashboard พร้อม Sidebar Navigation:
+
+- Dashboard
+- Orders
+- Products
+- Inventory
+- Monthly Summary
+- Reports
+
+---
+
+### 5.2 Dashboard Design
+
+สไตล์ Minimal, Clean, Business-focused
+
+Top Section:
+- Revenue Card
+- Net Profit Card
+- Orders Count
+- Stock Value
+
+Middle Section:
+- Revenue by Channel (Bar Chart)
+- Profit Trend (Line Chart)
+
+Bottom Section:
+- Low Stock Alert Table
+- Best Seller Table
+
+---
+
+### 5.3 Order Page
+
+Table View:
+- Order ID
+- Date
+- Channel
+- Total Revenue
+- Profit
+- Status
+
+Create Order Form:
+- Add multiple SKU
+- Auto calculate profit
+- Auto deduct stock
+
+---
+
+### 5.4 Product Page
+
+- แยก Tab:
+  - Case
+  - Design
+- แก้ไขต้นทุนและราคาขายได้
+- แสดงสถานะสต็อก (เช่น ปกติ / ใกล้หมด)
+
+---
+
+# 🎯 Product Objective
+
+เปลี่ยนจากการใช้ Excel  
+→ ลดความผิดพลาด  
+→ เห็นกำไรจริงแบบ Real-time  
+→ ควบคุมสต็อกได้แม่นยำ  
+→ รองรับการเติบโตของธุรกิจในอนาคต

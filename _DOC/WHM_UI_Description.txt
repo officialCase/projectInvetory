@@ -1,0 +1,147 @@
+WHM – User Interface Description Document Design Direction:
+Operations-First (Admin Speed Interface)
+
+------------------------------------------------------------------------
+
+Layout Structure
+
+The system is a web-based internal tool optimized for daily operational
+efficiency, especially fast order entry and stock management.
+
+Overall Structure: - Fixed Left Sidebar Navigation - Top Utility Bar -
+Main Content Workspace - Floating Primary Action Button (“+ Create
+Order”)
+
+Sidebar Navigation: 1. Dashboard 2. Orders (Default Landing Page) 3.
+Products 4. Inventory 5. Monthly Summary 6. Reports
+
+Top Utility Bar: - Global search (SKU / Order ID) - Contextual date
+filter - User role display - Export shortcut
+
+------------------------------------------------------------------------
+
+Core Components
+
+Orders Page (Primary Operational Screen)
+
+Main Order Table: - Order ID - Date - Channel - Total Revenue - Profit -
+Status - Quick Edit
+
+Features: - Sortable columns - Channel filter tabs - Profit color
+indicator
+
+Create Order (Slide-in Drawer Panel):
+
+Form Fields: - Channel - Date picker - Multi-SKU selector - Quantity per
+SKU - Selling price - Discount - Shipping cost - Platform commission -
+Other expenses
+
+Right-side Summary Panel: - Revenue preview - Cost summary - Net Profit
+(real-time calculation)
+
+Stock is automatically deducted upon confirmation.
+
+------------------------------------------------------------------------
+
+Inventory Page
+
+Table View: - SKU Code - Product Name - Type (Case / Design) - Vendor -
+Current Stock - Cost - Stock Value - Status Indicator
+
+Features: - Stock In action - Mark Damage action - Vendor filter - Low
+stock toggle filter - Total Stock Value summary
+
+------------------------------------------------------------------------
+
+Product Management Page
+
+Tabbed Layout: - Case SKU - Design SKU
+
+Each tab includes: - Editable table - Inline cost and price editing -
+Vendor assignment - Stock status indicator
+
+------------------------------------------------------------------------
+
+Dashboard
+
+Top Metrics: - Today Revenue - Today Profit - Total Orders (Today) -
+Stock Value
+
+Below: - Revenue by Channel chart - Low Stock Alert list
+
+------------------------------------------------------------------------
+
+Monthly Summary Page
+
+Displays: - Total Revenue - Net Profit - Total Orders - Revenue by
+Channel - Profit by Channel - Best Seller SKU - Stock Value - Near
+Out-of-Stock Items
+
+Includes export monthly report function.
+
+------------------------------------------------------------------------
+
+Reports Page
+
+Available Reports: - Order Report - Profit Report - Inventory Report -
+Tax Report
+
+Each includes: - Date range filter - Export to Excel
+
+------------------------------------------------------------------------
+
+Interaction Patterns
+
+-   Slide-in drawers for speed
+-   Inline editing
+-   Real-time profit calculation
+-   Automatic stock deduction
+-   Confirmation modal for destructive actions
+-   Toast notifications
+-   Inline validation
+
+------------------------------------------------------------------------
+
+Visual Design & Color Scheme
+
+Style: - Minimal - Clean - Business-focused
+
+Colors: - Primary: Deep Blue - Accent: Emerald / Teal - Warning: Amber -
+Critical: Red - Background: Soft Light Gray
+
+Cards: - White background - Subtle shadow - Moderate rounded corners
+
+------------------------------------------------------------------------
+
+Platform Considerations
+
+Primary Target: Desktop Web App
+
+Desktop: - Multi-column layout - Full-width tables
+
+Tablet: - Collapsible sidebar - Full-width modal forms
+
+Mobile: - Stacked card layout - Full-screen forms
+
+------------------------------------------------------------------------
+
+Typography
+
+-   Modern sans-serif
+-   Large bold KPI numbers
+-   Medium-weight headers
+-   Regular table text
+-   Tabular numeric alignment
+
+------------------------------------------------------------------------
+
+Accessibility
+
+-   High contrast design
+-   Icons + labels (not color only)
+-   Minimum 14px body text
+-   Clear keyboard focus states
+-   Descriptive error messages
+-   Sticky table headers
+
+End of Document
